@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "ParcelPal",
+    "slug": "parcelpal",
+    "version": "1.3.0",
+    "scheme": "parcelpal",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.example.parcelpal",
+      "supportsTablet": false,
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.example.parcelpal"
+        ]
+      },
+      "infoPlist": {
+        "NSSupportsLiveActivities": true,
+        "NSSupportsLiveActivitiesFrequentUpdates": false
+      },
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "package": "com.example.parcelpal"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "ParcelPal uses Face ID to unlock the app and protect your packages."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "ParcelPal uses the camera to scan shipping label barcodes."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2563eb"
+        }
+      ],
+      "expo-apple-authentication",
+      "expo-share-intent",
+      "@bacons/apple-targets"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrl": "https://YOUR-SERVER.example.com",
+      "revenueCatIosKey": "appl_XXXXXXXX",
+      "revenueCatAndroidKey": "goog_XXXXXXXX",
+      "eas": {
+        "projectId": "YOUR-EAS-PROJECT-ID"
+      },
+      "googleIosClientId": "XXXX.apps.googleusercontent.com",
+      "googleAndroidClientId": "XXXX.apps.googleusercontent.com"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}

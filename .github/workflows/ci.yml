@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Version consistency
+        run: node scripts/check-versions.mjs
+      - name: Script tests
+        run: node --test scripts/*.test.mjs
+      - name: Backend tests
+        working-directory: backend
+        run: npm ci && npm test
+      - name: App tests and type check
+        working-directory: app
+        run: npm ci && npm test && npm run typecheck
