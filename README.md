@@ -71,6 +71,9 @@ USPS has **no consumer API** for Informed Delivery (its Informed Delivery API is
 
 **Check before launch:** the parser (`backend/src/inbound.js`, `parseDigest`) is built from the digest's general structure, not a real sample. Forward a real digest, look at the payload, and adjust the image filters if needed. Also add a privacy policy line covering mail images.
 
+## Browser preview
+`cd app && npm install && npm run web` opens the screens in a browser for a quick look (layout only; see `app/NATIVE.md`).
+
 ## Tests
 Backend: 108 tests (carriers, premium, notifications, quiet hours, ETA changes, scheduling, budgets, auth tokens, inbound email, real HTTP routes).
 ```bash

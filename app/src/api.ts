@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from './storage';
 import Constants from 'expo-constants';
 
 const BASE: string = Constants.expoConfig?.extra?.apiUrl;
@@ -42,28 +42,28 @@ type Creds = { userId: string; token: string };
 let creds: Creds | null = null;
 
 export async function setCreds(c: Creds) {
-  await SecureStore.setItemAsync('userId', c.userId);
-  await SecureStore.setItemAsync('token', c.token);
+  await SecureStore.setItem('userId', c.userId);
+  await SecureStore.setItem('token', c.token);
   creds = c;
 }
 
 /** Forgets this device's account. The next call registers a fresh anonymous one. */
 export async function clearCreds() {
-  await SecureStore.deleteItemAsync('userId');
-  await SecureStore.deleteItemAsync('token');
+  await SecureStore.deleteItem('userId');
+  await SecureStore.deleteItem('token');
   creds = null;
 }
 
 export async function getCreds(): Promise<Creds> {
   if (creds) return creds;
-  const userId = await SecureStore.getItemAsync('userId');
-  const token = await SecureStore.getItemAsync('token');
+  const userId = await SecureStore.getItem('userId');
+  const token = await SecureStore.getItem('token');
   if (userId && token) return (creds = { userId, token });
   const res = await fetch(`${BASE}/api/register`, { method: 'POST' });
   if (!res.ok) throw new ApiError(res.status, 'Could not reach server');
   const fresh = (await res.json()) as Creds;
-  await SecureStore.setItemAsync('userId', fresh.userId);
-  await SecureStore.setItemAsync('token', fresh.token);
+  await SecureStore.setItem('userId', fresh.userId);
+  await SecureStore.setItem('token', fresh.token);
   return (creds = fresh);
 }
 

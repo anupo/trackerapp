@@ -1,17 +1,17 @@
 import * as LocalAuthentication from 'expo-local-authentication';
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from './storage';
 import { Platform } from 'react-native';
 import { biometricLabel, pickKind } from './biometricLock';
 
 const KEY = 'parcelpal_biometric_lock';
 
 export async function isLockEnabled(): Promise<boolean> {
-  try { return (await SecureStore.getItemAsync(KEY)) === '1'; } catch { return false; }
+  try { return (await SecureStore.getItem(KEY)) === '1'; } catch { return false; }
 }
 
 export async function setLockEnabled(on: boolean): Promise<void> {
-  if (on) await SecureStore.setItemAsync(KEY, '1');
-  else await SecureStore.deleteItemAsync(KEY);
+  if (on) await SecureStore.setItem(KEY, '1');
+  else await SecureStore.deleteItem(KEY);
 }
 
 /** True when the device has Face ID / Touch ID / fingerprint (or a passcode fallback) set up. */

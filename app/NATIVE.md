@@ -24,3 +24,6 @@ These are scaffolds that could NOT be compiled or run where they were written. T
 - The Live Activity payload (`content-state` keys) must match `ParcelAttributes.ContentState` exactly.
 - APNs requires the activity push token from the device that started it; tokens can change, so consider re-registering on app foreground.
 - Widget refreshes are decided by iOS, so "every 30 minutes" is a request, not a guarantee.
+
+## Browser preview
+`npm run web` (or `npx expo start --web`) shows the screens in a browser. It is for looking at layout only: no purchases, push, share sheet, widget or Face ID (the lock stays off because browsers report no biometrics), and credentials are kept in localStorage. Start the backend locally (`cd backend && npm start`) and set `extra.apiUrl` in `app.json` to `http://localhost:3000` to see real data.

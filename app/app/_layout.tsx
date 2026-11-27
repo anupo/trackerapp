@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { Alert } from 'react-native';
-import { useShareIntent } from 'expo-share-intent';
+import { Alert, Platform } from 'react-native';
+import { useShare } from '../src/useShare';
 import { findTrackingInText } from '../src/parseTracking';
 import { Stack, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
@@ -9,7 +9,7 @@ import { BiometricGate } from '../src/BiometricGate';
 
 export default function RootLayout() {
   const router = useRouter();
-  const { hasShareIntent, shareIntent, resetShareIntent } = useShareIntent();
+  const { hasShareIntent, shareIntent, resetShareIntent } = useShare();
 
   // Share a tracking number (or a whole shipping email) from Messages, Mail, Safari... into ParcelPal.
   useEffect(() => {
@@ -22,6 +22,7 @@ export default function RootLayout() {
 
   // Tapping a push opens that package.
   useEffect(() => {
+    if (Platform.OS === 'web') return;
     const sub = Notifications.addNotificationResponseReceivedListener((r) => {
       const data = r.notification.request.content.data;
       if (data?.packageId) router.push(`/package/${data.packageId}`);
