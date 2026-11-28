@@ -1,4 +1,4 @@
-import Database from 'better-sqlite3';
+import Database from './sqlite.js';
 
 export const db = new Database(process.env.DB_PATH || './parcelpal.db');
 db.pragma('journal_mode = WAL');

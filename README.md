@@ -7,7 +7,7 @@ Package tracker for FedEx, UPS and USPS (official REST APIs).
 
 ```
 parcelpal/
-  backend/   Node + Express + SQLite. Carrier adapters, poller, Expo push, RevenueCat billing
+  backend/   Node 22.5+ (built-in `node:sqlite`, nothing to compile) + Express. Carrier adapters, poller, Expo push, RevenueCat billing
   app/       Expo (React Native) app
 ```
 

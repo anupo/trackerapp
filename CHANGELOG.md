@@ -2,6 +2,10 @@
 
 All notable changes to ParcelPal. Format follows [Keep a Changelog](https://keepachangelog.com), versioning follows [Semantic Versioning](https://semver.org): MAJOR for breaking changes, MINOR for new features, PATCH for fixes.
 
+## [Unreleased]
+### Changed
+- Server uses Node's built-in SQLite instead of better-sqlite3, so it installs and runs on any Node 22.5+ with no native build.
+
 ## [1.3.0] - 2026-11-27
 ### Added
 - **Face ID / Touch ID / fingerprint lock**: turn it on in Account > Security. ParcelPal asks for it when opened and after 30 seconds in the background, falls back to the phone passcode, and requires a scan to change the setting.
